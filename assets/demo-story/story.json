@@ -1,0 +1,969 @@
+{
+  "story_id": "midnight-inheritance",
+  "version": "2.0.0",
+  "title": "午夜遗产：灰烬证词",
+  "start_node": "foyer",
+  "nodes": {
+    "foyer": {
+      "title": "门厅",
+      "text": "暴雨拍打祖宅彩窗。遗嘱要求你在天亮前确认真正继承人，否则整份遗产将交给代管总管沃斯冻结处理。",
+      "difficulty_text": {
+        "easy": "你注意到地毯上有一串新泥脚印，从西侧长廊一路延向钟楼。",
+        "hard": "墙上的落地钟少了一次报时，像有人刻意拿走了关键的一分钟。"
+      },
+      "choices": [
+        {
+          "id": "enter-study",
+          "label": "先查书房里的遗嘱线索",
+          "next": "study"
+        },
+        {
+          "id": "inspect-west-corridor",
+          "label": "沿着西侧长廊追查泥脚印",
+          "next": "west_corridor"
+        },
+        {
+          "id": "take-servant-stairs",
+          "label": "走仆役楼梯，避开主走廊",
+          "next": "servant_stairs"
+        }
+      ]
+    },
+    "study": {
+      "title": "封尘书房",
+      "text": "书房像是被匆忙翻过。壁炉余烬未冷，账桌上却只有被抽走的总账夹。",
+      "choices": [
+        {
+          "id": "search-ledger",
+          "label": "检查账桌和缺失的总账夹",
+          "next": "ledger_desk"
+        },
+        {
+          "id": "inspect-fireplace",
+          "label": "翻看壁炉里烧剩的纸页",
+          "next": "torn_will"
+        },
+        {
+          "id": "hurry-to-clock-landing",
+          "label": "不细查，直接赶往钟楼平台",
+          "next": "clock_landing",
+          "effects": [
+            {
+              "type": "adjust_danger",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "return-foyer",
+          "label": "回门厅重新规划路线",
+          "next": "foyer"
+        }
+      ]
+    },
+    "ledger_desk": {
+      "title": "被拆开的账桌",
+      "text": "抽屉夹层里压着几页复写账单：每逢家族祭日，就会有一笔钱流向一个匿名账户。署名只剩下首字母 V。",
+      "choices": [
+        {
+          "id": "take-ledger-copy",
+          "label": "带走账单复写页",
+          "next": "west_corridor",
+          "effects": [
+            {
+              "type": "grant_clue",
+              "value": "blackmail_ledger"
+            }
+          ]
+        },
+        {
+          "id": "examine-wet-ink",
+          "label": "追查还没干透的墨迹",
+          "next": "watch_corridor",
+          "effects": [
+            {
+              "type": "grant_flag",
+              "value": "inked_fingers"
+            },
+            {
+              "type": "adjust_danger",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "back-to-study",
+          "label": "先把抽屉恢复原样，退回书房",
+          "next": "study"
+        }
+      ]
+    },
+    "torn_will": {
+      "title": "壁炉残页",
+      "text": "灰烬里有半枚烧黑的蜡封，印着已故家主的私人纹章。残页内容证明遗嘱至少被人换过一次。",
+      "choices": [
+        {
+          "id": "pocket-seal",
+          "label": "收起蜡封残片",
+          "next": "foyer",
+          "effects": [
+            {
+              "type": "grant_clue",
+              "value": "torn_will"
+            }
+          ]
+        },
+        {
+          "id": "confront-the-house-openly",
+          "label": "当场大喊，逼幕后人现身",
+          "next": "watch_corridor",
+          "effects": [
+            {
+              "type": "adjust_danger",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    "west_corridor": {
+      "title": "西侧长廊",
+      "text": "长廊挂满祖先画像，地毯上的泥印在第三幅画像前短暂停住，又向礼拜堂方向延伸。",
+      "choices": [
+        {
+          "id": "inspect-portrait",
+          "label": "检查停住脚印的画像",
+          "next": "portrait_gallery"
+        },
+        {
+          "id": "slip-into-chapel",
+          "label": "悄悄进入尽头的礼拜堂",
+          "next": "chapel"
+        },
+        {
+          "id": "follow-fresh-mud",
+          "label": "继续追踪泥脚印",
+          "next": "watch_corridor",
+          "effects": [
+            {
+              "type": "adjust_danger",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "return-foyer-from-corridor",
+          "label": "折返门厅",
+          "next": "foyer"
+        }
+      ]
+    },
+    "portrait_gallery": {
+      "title": "裂纹画像",
+      "text": "画像边框有新划痕，像被人反复掀起又放回。背后墙面传来轻微回声。",
+      "choices": [
+        {
+          "id": "lift-canvas-corner",
+          "label": "抬起画布边角摸索机关",
+          "next": "clock_landing",
+          "effects": [
+            {
+              "type": "grant_flag",
+              "value": "portrait_latch"
+            }
+          ]
+        },
+        {
+          "id": "count-frame-scratches",
+          "label": "数清边框上的刮痕方向",
+          "next": "chapel",
+          "effects": [
+            {
+              "type": "grant_clue",
+              "value": "portrait_marks"
+            }
+          ]
+        },
+        {
+          "id": "chase-shadow",
+          "label": "去追长廊尽头一闪而过的人影",
+          "next": "watch_corridor",
+          "effects": [
+            {
+              "type": "adjust_danger",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    "chapel": {
+      "title": "礼拜堂",
+      "text": "烛台被人动过，赞美诗板缺了一行，地上却散着与钟楼齿轮相同的铜屑。",
+      "difficulty_text": {
+        "easy": "缺失的那行赞美诗旁边留着一串被指尖反复描过的数字。"
+      },
+      "choices": [
+        {
+          "id": "inspect-hymn-board",
+          "label": "研究被改动的赞美诗板",
+          "next": "organ_loft"
+        },
+        {
+          "id": "descend-crypt",
+          "label": "走向地下墓室入口",
+          "next": "crypt_entry"
+        },
+        {
+          "id": "return-corridor",
+          "label": "回西侧长廊",
+          "next": "west_corridor"
+        }
+      ]
+    },
+    "organ_loft": {
+      "title": "风琴夹层",
+      "text": "你从风琴夹层俯瞰礼拜堂，下方有人低声确认“放水后谁也拼不起证词”。诗板上的编号正好对应阀门刻度。",
+      "choices": [
+        {
+          "id": "decode-psalm",
+          "label": "记下诗板编号与阀门顺序",
+          "next": "clock_landing",
+          "effects": [
+            {
+              "type": "grant_clue",
+              "value": "chapel_code"
+            }
+          ]
+        },
+        {
+          "id": "eavesdrop-on-steward",
+          "label": "继续偷听总管谈话",
+          "next": "bell_tower",
+          "effects": [
+            {
+              "type": "grant_flag",
+              "value": "heard_plot"
+            },
+            {
+              "type": "adjust_danger",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "drop-back-to-chapel",
+          "label": "原路落回礼拜堂",
+          "next": "chapel"
+        }
+      ]
+    },
+    "crypt_entry": {
+      "title": "地下墓室",
+      "text": "潮气扑面而来。几具家族石棺之间藏着一扇铁栅门，门后隐约传来泵水声。",
+      "choices": [
+        {
+          "id": "search-archive-door",
+          "label": "先搜墓室角落的旧档案门",
+          "next": "archive"
+        },
+        {
+          "id": "unlock-grate",
+          "label": "尝试打开铁栅门",
+          "next": "tunnel_gate",
+          "requires": {
+            "any_of": [
+              {
+                "all_flags": [
+                  "portrait_latch"
+                ]
+              },
+              {
+                "all_clues": [
+                  "torn_will"
+                ]
+              }
+            ]
+          },
+          "locked_label": "你摸不清石栅上的机关纹路，铁门纹丝不动。"
+        },
+        {
+          "id": "retreat-to-chapel",
+          "label": "先退回礼拜堂",
+          "next": "chapel"
+        }
+      ]
+    },
+    "servant_stairs": {
+      "title": "仆役楼梯",
+      "text": "狭窄楼梯能避开主厅视线，但木板旧得厉害，每一步都像会惊动整栋房子。",
+      "choices": [
+        {
+          "id": "visit-maid-quarters",
+          "label": "去女仆玛拉的房间",
+          "next": "maid_quarters"
+        },
+        {
+          "id": "head-wine-cellar",
+          "label": "下到酒窖与泵房一带",
+          "next": "wine_cellar"
+        },
+        {
+          "id": "climb-clock-landing",
+          "label": "上到钟楼平台",
+          "next": "clock_landing"
+        },
+        {
+          "id": "return-foyer-from-stairs",
+          "label": "回到门厅",
+          "next": "foyer"
+        }
+      ]
+    },
+    "maid_quarters": {
+      "title": "玛拉的房门",
+      "text": "门缝里有灯。玛拉显然没睡，但也显然在犹豫是否该相信你。",
+      "choices": [
+        {
+          "id": "knock-and-talk",
+          "label": "敲门，请她解释今晚发生的事",
+          "next": "mara_meeting"
+        },
+        {
+          "id": "search-ribbon-trunk",
+          "label": "趁她不开门时翻窗边的缎带箱",
+          "next": "greenhouse",
+          "effects": [
+            {
+              "type": "grant_clue",
+              "value": "maid_ribbon"
+            },
+            {
+              "type": "adjust_danger",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "leave-before-seen",
+          "label": "先离开，不在这里久留",
+          "next": "servant_stairs"
+        }
+      ]
+    },
+    "mara_meeting": {
+      "title": "玛拉的供词",
+      "text": "玛拉说总管今晚一直在逼她签一份认罪书。她知道密道，但只会把真相交给真正站在她这边的人。",
+      "choices": [
+        {
+          "id": "show-burnt-seal",
+          "label": "拿出烧焦的家主蜡封，请她对照真遗嘱",
+          "next": "greenhouse",
+          "requires": {
+            "all_clues": [
+              "torn_will"
+            ]
+          },
+          "locked_label": "你还没有能让玛拉相信你的家族证据。",
+          "effects": [
+            {
+              "type": "grant_flag",
+              "value": "allied_mara"
+            },
+            {
+              "type": "grant_clue",
+              "value": "passage_map"
+            }
+          ]
+        },
+        {
+          "id": "promise-fair-hearing",
+          "label": "承诺先保她安全，再慢慢查证",
+          "next": "greenhouse",
+          "effects": [
+            {
+              "type": "grant_flag",
+              "value": "allied_mara"
+            }
+          ]
+        },
+        {
+          "id": "accuse-her-of-theft",
+          "label": "逼她承认偷走钥匙的人就是她",
+          "next": "watch_corridor",
+          "effects": [
+            {
+              "type": "adjust_danger",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    "wine_cellar": {
+      "title": "酒窖",
+      "text": "酒窖地面残着刚拖过重物的痕迹，一侧木门后传来断断续续的抽水声。",
+      "choices": [
+        {
+          "id": "inspect-casks",
+          "label": "沿着拖痕检查酒桶后方",
+          "next": "tunnel_gate"
+        },
+        {
+          "id": "climb-to-greenhouse",
+          "label": "从通风井爬去温室",
+          "next": "greenhouse"
+        },
+        {
+          "id": "pry-open-pump-door",
+          "label": "直接撬开泵房门",
+          "next": "pump_room",
+          "effects": [
+            {
+              "type": "adjust_danger",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    "archive": {
+      "title": "旧档案室",
+      "text": "潮湿木架上堆满祖宅维修图和旧诉状。最上层压着一张被撕掉姓名的泵房蓝图。",
+      "choices": [
+        {
+          "id": "take-blueprint",
+          "label": "带走蓝图和维修路线图",
+          "next": "tunnel_gate",
+          "effects": [
+            {
+              "type": "grant_clue",
+              "value": "passage_map"
+            }
+          ]
+        },
+        {
+          "id": "compare-signatures",
+          "label": "把蓝图署名与账本流向交叉比对",
+          "next": "clock_landing",
+          "requires": {
+            "all_clues": [
+              "blackmail_ledger"
+            ]
+          },
+          "locked_label": "没有账本残页，你无法把这些签名和匿名账户连起来。",
+          "effects": [
+            {
+              "type": "grant_flag",
+              "value": "knows_voss_alias"
+            }
+          ]
+        },
+        {
+          "id": "retreat-crypt",
+          "label": "退回墓室",
+          "next": "crypt_entry"
+        }
+      ]
+    },
+    "tunnel_gate": {
+      "title": "铁栅暗道",
+      "text": "铁栅门后的暗道正通向祖宅下层。门锁边刻着被磨平的圣歌序号。",
+      "conditional_text": [
+        {
+          "if": {
+            "danger_at_least": 2
+          },
+          "text": "你感觉有人故意放慢脚步跟在后面，似乎等着你替他把门打开。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "use-psalm-code",
+          "label": "按诗板顺序试转门锁",
+          "next": "pump_room",
+          "requires": {
+            "all_clues": [
+              "chapel_code"
+            ]
+          },
+          "locked_label": "你认不出刻在铁栅上的圣歌编码。",
+          "effects": [
+            {
+              "type": "grant_flag",
+              "value": "tunnel_opened"
+            }
+          ]
+        },
+        {
+          "id": "force-rusty-grate",
+          "label": "硬撬铁栅，赌里面不是陷阱",
+          "next": "trap_reservoir",
+          "effects": [
+            {
+              "type": "adjust_danger",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "back-to-cellar",
+          "label": "先退回酒窖",
+          "next": "wine_cellar"
+        }
+      ]
+    },
+    "pump_room": {
+      "title": "泵房",
+      "text": "齿轮与阀门之间全是新油。有人准备在天亮前放水淹掉地库，把一切纸面证据冲走。",
+      "conditional_text": [
+        {
+          "if": {
+            "danger_at_least": 2
+          },
+          "text": "阀门边有尚未熄灭的提灯，说明布置陷阱的人离你并不远。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "reroute-flood",
+          "label": "改动阀门，让洪水回灌旧蓄水井",
+          "next": "bell_tower",
+          "requires": {
+            "all_clues": [
+              "chapel_code"
+            ]
+          },
+          "locked_label": "你不知道阀门顺序，贸然扳动只会把自己困死。",
+          "effects": [
+            {
+              "type": "adjust_danger",
+              "amount": -1
+            },
+            {
+              "type": "grant_flag",
+              "value": "pumps_stilled"
+            }
+          ]
+        },
+        {
+          "id": "hide-behind-machinery",
+          "label": "先藏到机器后，等巡逻过去",
+          "next": "watch_corridor",
+          "effects": [
+            {
+              "type": "adjust_danger",
+              "amount": -1
+            }
+          ]
+        },
+        {
+          "id": "cross-narrow-plank",
+          "label": "踩着窄木板横穿泵井直去金库",
+          "next": "family_vault",
+          "effects": [
+            {
+              "type": "adjust_danger",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    "watch_corridor": {
+      "title": "巡夜走廊",
+      "text": "这里能听见钟楼与地库两边的回声，也是最容易被截住的位置。",
+      "conditional_text": [
+        {
+          "if": {
+            "danger_at_least": 2
+          },
+          "text": "你已不再是单纯的潜入者——有人开始专门为你布置视线和脚步声。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "hide-in-linen",
+          "label": "钻进布草间躲一轮巡查",
+          "next": "linen_room",
+          "effects": [
+            {
+              "type": "adjust_danger",
+              "amount": -1
+            }
+          ]
+        },
+        {
+          "id": "cut-through-greenhouse",
+          "label": "借温室绕开主走廊",
+          "next": "greenhouse",
+          "effects": [
+            {
+              "type": "adjust_danger",
+              "amount": -1
+            }
+          ]
+        },
+        {
+          "id": "rush-bell-tower",
+          "label": "抢在对方封路前冲去钟楼",
+          "next": "bell_tower",
+          "effects": [
+            {
+              "type": "adjust_danger",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    "linen_room": {
+      "title": "布草间",
+      "text": "潮湿的白布堆能遮住你，但也让你听得见隔墙外每一句巡夜人的报告。",
+      "choices": [
+        {
+          "id": "wait-out-patrol",
+          "label": "耐心听完巡夜人回报再行动",
+          "next": "bell_tower",
+          "effects": [
+            {
+              "type": "grant_flag",
+              "value": "overheard_patrol"
+            }
+          ]
+        },
+        {
+          "id": "steal-servant-cloak",
+          "label": "顺手拿走一件仆役披风伪装自己",
+          "next": "clock_landing",
+          "effects": [
+            {
+              "type": "adjust_danger",
+              "amount": -1
+            },
+            {
+              "type": "grant_flag",
+              "value": "servant_cloak"
+            }
+          ]
+        }
+      ]
+    },
+    "greenhouse": {
+      "title": "温室",
+      "text": "玻璃顶被雨打得嗡嗡作响，湿土里既有新脚印，也有被匆匆埋下又挖出的痕迹。",
+      "conditional_text": [
+        {
+          "if": {
+            "all_flags": [
+              "allied_mara"
+            ]
+          },
+          "text": "玛拉在雾气后的花架边给你留了短短一句话：‘别让沃斯先见到律师。’"
+        }
+      ],
+      "choices": [
+        {
+          "id": "meet-mara-by-lamp",
+          "label": "按照灯影去找玛拉留下的暗号",
+          "next": "bell_tower",
+          "show_if": {
+            "all_flags": [
+              "allied_mara"
+            ]
+          },
+          "effects": [
+            {
+              "type": "adjust_danger",
+              "amount": -1
+            },
+            {
+              "type": "grant_flag",
+              "value": "mara_route"
+            }
+          ]
+        },
+        {
+          "id": "follow-broken-glass",
+          "label": "沿着碎玻璃去钟楼平台",
+          "next": "clock_landing"
+        },
+        {
+          "id": "climb-ivy-to-tower",
+          "label": "攀着外墙常春藤直接上钟楼",
+          "next": "bell_tower",
+          "effects": [
+            {
+              "type": "adjust_danger",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    "clock_landing": {
+      "title": "钟楼平台",
+      "text": "平台能俯瞰祖宅核心区域，金库门、钟绳与仆役楼道都在这里交会。",
+      "conditional_text": [
+        {
+          "if": {
+            "danger_at_least": 2
+          },
+          "text": "你刚露头就发现有人提前擦去了栏杆上的灰，说明这里一直有人等你出现。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "inspect-vault-door",
+          "label": "先去金库门口探一眼",
+          "next": "family_vault"
+        },
+        {
+          "id": "head-bell-tower",
+          "label": "顺着钟绳上去抢占钟楼",
+          "next": "bell_tower"
+        },
+        {
+          "id": "double-back-servants-way",
+          "label": "折回仆役楼梯",
+          "next": "servant_stairs"
+        }
+      ]
+    },
+    "bell_tower": {
+      "title": "钟楼",
+      "text": "钟楼是祖宅里少数能同时联系律师、门厅和金库的地方。风雨会掩护你，也会放大任何失误。",
+      "difficulty_text": {
+        "hard": "钟楼绳索有被新割过的痕迹，你没有第二次失手的空间。"
+      },
+      "conditional_text": [
+        {
+          "if": {
+            "any_flags": [
+              "heard_plot",
+              "overheard_patrol"
+            ]
+          },
+          "text": "你已经知道沃斯打算把放水与认罪书串成一套完整嫁祸方案。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "signal-lawyer",
+          "label": "拉响侧铃，通知律师立刻到金库外作证",
+          "next": "family_vault",
+          "effects": [
+            {
+              "type": "grant_flag",
+              "value": "lawyer_ready"
+            }
+          ]
+        },
+        {
+          "id": "listen-for-confession",
+          "label": "俯身继续偷听楼下的对话",
+          "next": "family_vault",
+          "requires": {
+            "any_of": [
+              {
+                "all_flags": [
+                  "heard_plot"
+                ]
+              },
+              {
+                "all_flags": [
+                  "overheard_patrol"
+                ]
+              }
+            ]
+          },
+          "locked_label": "楼下的碎语太散，你还拼不出完整的自白。",
+          "effects": [
+            {
+              "type": "grant_flag",
+              "value": "heard_confession"
+            }
+          ]
+        },
+        {
+          "id": "descend-alone",
+          "label": "不再等待，独自下去面对总管",
+          "next": "family_vault"
+        }
+      ]
+    },
+    "family_vault": {
+      "title": "家族金库",
+      "text": "金库门已经半开。沃斯正守在里面，脚边是那只装着新遗嘱与认罪书的黑匣子。你必须立刻决定，是拼证据、保性命，还是把一切赌在这一刻。",
+      "conditional_text": [
+        {
+          "if": {
+            "danger_at_least": 3
+          },
+          "text": "沃斯看见你时没有半点惊讶——他像是早就知道你会从哪一条路进来。"
+        },
+        {
+          "if": {
+            "all_flags": [
+              "lawyer_ready"
+            ]
+          },
+          "text": "远处传来敲门声，律师已经抵达外厅，只差你把证据链补齐。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "present-complete-case",
+          "label": "当场拼出完整证词，逼沃斯失手",
+          "next": "ending-true",
+          "show_if": {
+            "all_clues": [
+              "blackmail_ledger",
+              "passage_map",
+              "chapel_code"
+            ]
+          },
+          "requires": {
+            "all_of": [
+              {
+                "all_clues": [
+                  "torn_will",
+                  "blackmail_ledger",
+                  "passage_map",
+                  "chapel_code"
+                ]
+              },
+              {
+                "all_flags": [
+                  "allied_mara",
+                  "lawyer_ready"
+                ]
+              },
+              {
+                "danger_at_most": 2
+              },
+              {
+                "history_in_order": [
+                  "pocket-seal",
+                  "show-burnt-seal",
+                  "take-ledger-copy",
+                  "decode-psalm",
+                  "signal-lawyer"
+                ]
+              }
+            ]
+          },
+          "locked_label": "你缺少最后一块能当场击溃总管的证据链。"
+        },
+        {
+          "id": "seal-ledger-case",
+          "label": "先稳住局面，把证据交给律师封存",
+          "next": "ending-good",
+          "requires": {
+            "any_of": [
+              {
+                "all_clues": [
+                  "blackmail_ledger",
+                  "passage_map"
+                ]
+              },
+              {
+                "all_of": [
+                  {
+                    "all_flags": [
+                      "lawyer_ready"
+                    ]
+                  },
+                  {
+                    "all_clues": [
+                      "blackmail_ledger"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "locked_label": "你还拿不出足以让律师站在你这边的证据。"
+        },
+        {
+          "id": "take-casket-and-flee",
+          "label": "抱起黑匣子离开祖宅，先保命再说",
+          "next": "ending-survive"
+        },
+        {
+          "id": "blame-mara",
+          "label": "把所有嫌疑推给玛拉，换自己脱身",
+          "next": "ending-frame"
+        }
+      ]
+    },
+    "trap_reservoir": {
+      "title": "蓄水陷阱",
+      "text": "铁栅后根本不是通路，而是一段突然灌水的检修井。你被迫站到只剩一臂宽的铁链台上。",
+      "conditional_text": [
+        {
+          "if": {
+            "all_clues": [
+              "chapel_code"
+            ]
+          },
+          "text": "墙上的刻度与你在诗板看到的数字吻合，这说明这里还有一套紧急刹车机构。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "pull-emergency-brake",
+          "label": "按记下的顺序拉动紧急制动杆",
+          "next": "pump_room",
+          "requires": {
+            "all_clues": [
+              "chapel_code"
+            ]
+          },
+          "locked_label": "你不知道哪一根制动杆会先放水还是先开门。",
+          "effects": [
+            {
+              "type": "adjust_danger",
+              "amount": -1
+            }
+          ]
+        },
+        {
+          "id": "dive-for-chain",
+          "label": "扑向水里的铁链赌一次运气",
+          "next": "ending-drown"
+        }
+      ]
+    },
+    "ending-frame": {
+      "title": "结局：错置的证人",
+      "text": "你把矛头指向了玛拉。沃斯顺势把认罪书递给律师，祖宅暂时归入代管，真正的篡改者在雨声里从容离场。",
+      "ending": true,
+      "choices": []
+    },
+    "ending-drown": {
+      "title": "结局：淹没在证据之前",
+      "text": "你扑进黑水的瞬间，检修井的第二道闸门轰然落下。等天亮时，人们只会在积水里找到一段断链和一份再也拼不回来的遗嘱。",
+      "ending": true,
+      "choices": []
+    },
+    "ending-survive": {
+      "title": "结局：带着黑匣子逃离",
+      "text": "你活着离开了祖宅，也带走了黑匣子。但没有律师、没有证词、没有公开的真相，遗产纠纷会把所有人继续拖进泥潭。",
+      "ending": true,
+      "choices": []
+    },
+    "ending-good": {
+      "title": "结局：保住证据的人",
+      "text": "你没能当场压垮沃斯，但你保住了足够多的纸面证据。律师在天亮后封存账本与路线图，沃斯的代管权被叫停，玛拉终于有机会开口。",
+      "ending": true,
+      "choices": []
+    },
+    "ending-true": {
+      "title": "结局：灰烬证词",
+      "text": "你按顺序拼起了烧毁遗嘱、账本黑账、密道蓝图与诗板阀门。律师和玛拉同时在场，沃斯试图放水灭证却被你提前逆转。当天亮穿过彩窗时，真正的遗嘱与真正的继承权都留在了光里。",
+      "ending": true,
+      "choices": []
+    }
+  }
+}

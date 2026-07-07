@@ -1,0 +1,488 @@
+{
+  "story_id": "vermilion-edict",
+  "version": "1.0.0",
+  "title": "绛阙密诏",
+  "start_node": "outer_gate",
+  "nodes": {
+    "outer_gate": {
+      "title": "外朝宫门",
+      "text": "子夜宫门未闭，皇帝的密诏却提前失踪。若天明前找不回，所有罪名都会落到最容易被牺牲的人头上。",
+      "choices": [
+        {
+          "id": "visit-archives",
+          "label": "先去起居注库查缺页",
+          "next": "archives",
+          "effects": [
+            {
+              "type": "grant_clue",
+              "value": "missing_edict_page"
+            }
+          ]
+        },
+        {
+          "id": "cross-corridor",
+          "label": "穿过偏廊去找昨夜值更太监",
+          "next": "side_corridor"
+        },
+        {
+          "id": "enter-kitchen-route",
+          "label": "走膳房暗道避开耳目",
+          "next": "kitchen_passage",
+          "effects": [
+            {
+              "type": "adjust_danger",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    "archives": {
+      "title": "起居注库",
+      "text": "存档匣的锁没坏，坏的是顺序。有人把两天前的页签偷偷换成了今日的。",
+      "choices": [
+        {
+          "id": "compare-seals",
+          "label": "比对页签与火漆印",
+          "next": "seal_room",
+          "effects": [
+            {
+              "type": "grant_clue",
+              "value": "seal_variance"
+            }
+          ]
+        },
+        {
+          "id": "mark-fake-order",
+          "label": "记下被调换的排序",
+          "next": "side_corridor",
+          "effects": [
+            {
+              "type": "grant_flag",
+              "value": "knows_archive_swap"
+            }
+          ]
+        },
+        {
+          "id": "accuse-scribes",
+          "label": "立刻质问值守史官",
+          "next": "ending-scapat"
+        }
+      ]
+    },
+    "side_corridor": {
+      "title": "偏廊",
+      "text": "偏廊风大，宫灯却一盏未灭。显然有人刻意让这里保持“方便观察”的明亮。",
+      "conditional_text": [
+        {
+          "if": {
+            "danger_at_least": 2
+          },
+          "text": "你已经不是旁观者了，偏廊上的每一双眼睛都在等你先露出破绽。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "question-eunuch",
+          "label": "盘问值更太监的巡更路线",
+          "next": "seal_room",
+          "effects": [
+            {
+              "type": "grant_flag",
+              "value": "night_route"
+            }
+          ]
+        },
+        {
+          "id": "follow-incense",
+          "label": "顺着异香去后殿",
+          "next": "rear_hall",
+          "effects": [
+            {
+              "type": "adjust_danger",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "return-gate",
+          "label": "折返宫门重想路径",
+          "next": "outer_gate"
+        }
+      ]
+    },
+    "kitchen_passage": {
+      "title": "膳房暗道",
+      "text": "暗道潮湿狭窄，却能绕开大半巡夜宫人。墙角倒着一只装过龙涎香的空匣。",
+      "choices": [
+        {
+          "id": "inspect-spice-box",
+          "label": "检查香匣上的指痕和内衬",
+          "next": "rear_hall",
+          "effects": [
+            {
+              "type": "grant_clue",
+              "value": "incense_trace"
+            }
+          ]
+        },
+        {
+          "id": "reach-seal-room",
+          "label": "直接抄近道去尚玺局",
+          "next": "seal_room"
+        },
+        {
+          "id": "pause-and-listen",
+          "label": "停下偷听墙后的交谈",
+          "next": "inner_court",
+          "effects": [
+            {
+              "type": "grant_flag",
+              "value": "heard_whispers"
+            },
+            {
+              "type": "adjust_danger",
+              "amount": -1
+            }
+          ]
+        }
+      ]
+    },
+    "seal_room": {
+      "title": "尚玺局",
+      "text": "御玺盒还在，备用封泥却少了一块。案上有一枚没完全擦掉的凤纹。",
+      "choices": [
+        {
+          "id": "trace-phoenix-mark",
+          "label": "追查凤纹来源",
+          "next": "rear_hall",
+          "effects": [
+            {
+              "type": "grant_clue",
+              "value": "phoenix_mark"
+            }
+          ]
+        },
+        {
+          "id": "ask-seal-maid",
+          "label": "试探掌印女官是否愿意站你这边",
+          "next": "inner_court",
+          "effects": [
+            {
+              "type": "grant_flag",
+              "value": "allied_lady"
+            }
+          ]
+        },
+        {
+          "id": "steal-spare-seal",
+          "label": "偷走备用封泥以备不测",
+          "next": "ending-counterfeit"
+        }
+      ]
+    },
+    "rear_hall": {
+      "title": "后殿",
+      "text": "后殿屏风后传来含混争执，有人提到“只要天亮前把诏书送进内廷，一切就都能翻过去”。",
+      "choices": [
+        {
+          "id": "peek-behind-screen",
+          "label": "偷看屏风后的人",
+          "next": "inner_court",
+          "effects": [
+            {
+              "type": "grant_flag",
+              "value": "saw-consort"
+            }
+          ]
+        },
+        {
+          "id": "collect-ash",
+          "label": "收起香炉中的灰烬和碎纸",
+          "next": "moon-garden",
+          "effects": [
+            {
+              "type": "grant_clue",
+              "value": "burned_copy"
+            }
+          ]
+        },
+        {
+          "id": "retreat-corridor",
+          "label": "先退回偏廊",
+          "next": "side_corridor"
+        }
+      ]
+    },
+    "inner_court": {
+      "title": "内廷小院",
+      "text": "小院是通往寝殿与御书房的交汇点。想要继续往前，必须判断究竟该先保人证还是先保诏书。",
+      "choices": [
+        {
+          "id": "protect-witness",
+          "label": "先把愿意作证的人藏起来",
+          "next": "moon-garden",
+          "show_if": {
+            "any_flags": [
+              "allied_lady",
+              "heard_whispers"
+            ]
+          },
+          "effects": [
+            {
+              "type": "grant_flag",
+              "value": "witness_safe"
+            },
+            {
+              "type": "adjust_danger",
+              "amount": -1
+            }
+          ]
+        },
+        {
+          "id": "rush-study",
+          "label": "直接冲去御书房找原件",
+          "next": "imperial_study",
+          "effects": [
+            {
+              "type": "adjust_danger",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "return-seal-room",
+          "label": "回尚玺局继续查印",
+          "next": "seal_room"
+        }
+      ]
+    },
+    "moon-garden": {
+      "title": "月庭",
+      "text": "月庭里石灯成列，最深处那盆海棠下的土刚被翻过。",
+      "choices": [
+        {
+          "id": "dig-under-begonia",
+          "label": "挖开海棠下的新土",
+          "next": "imperial_study",
+          "effects": [
+            {
+              "type": "grant_clue",
+              "value": "buried_token"
+            }
+          ]
+        },
+        {
+          "id": "meet-allied-lady",
+          "label": "和掌印女官交换线索",
+          "next": "imperial_study",
+          "show_if": {
+            "all_flags": [
+              "allied_lady"
+            ]
+          },
+          "effects": [
+            {
+              "type": "grant_clue",
+              "value": "inner_schedule"
+            }
+          ]
+        },
+        {
+          "id": "wait-for-dawn-watch",
+          "label": "等下一轮更鼓再行动",
+          "next": "ending-late"
+        }
+      ]
+    },
+    "imperial_study": {
+      "title": "御书房",
+      "text": "御书房门未上锁，说明真正的陷阱不在门外，而在你打开案匣后的那一刻。",
+      "conditional_text": [
+        {
+          "if": {
+            "danger_at_least": 2
+          },
+          "text": "案前的笔架被人动过，像是在确认你会从哪一边接近密诏匣。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "unlock-edict-casket",
+          "label": "按旧制顺序开密诏匣",
+          "next": "throne_chamber",
+          "requires": {
+            "any_of": [
+              {
+                "all_clues": [
+                  "buried_token"
+                ]
+              },
+              {
+                "all_clues": [
+                  "seal_variance",
+                  "phoenix_mark"
+                ]
+              }
+            ]
+          },
+          "locked_label": "没有钥引或印记对照，你不敢在这里乱开密诏匣。",
+          "effects": [
+            {
+              "type": "grant_clue",
+              "value": "true_edict"
+            }
+          ]
+        },
+        {
+          "id": "search-hidden-drawer",
+          "label": "搜案几暗格找转移文书",
+          "next": "throne_chamber",
+          "effects": [
+            {
+              "type": "grant_clue",
+              "value": "transfer_note"
+            }
+          ]
+        },
+        {
+          "id": "leave-study",
+          "label": "暂退一步，改从正殿收网",
+          "next": "throne_chamber"
+        }
+      ]
+    },
+    "throne_chamber": {
+      "title": "正殿",
+      "text": "正殿空旷得像在等一场公开对质。你手里也许有诏书、也许只有半套证词，但局势已经逼你立刻定案。",
+      "conditional_text": [
+        {
+          "if": {
+            "all_flags": [
+              "witness_safe"
+            ]
+          },
+          "text": "偏殿灯影一闪，你知道关键证人已经被安全藏好，只等你发话。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "read-true-edict",
+          "label": "当众宣读真密诏，反扣设局者",
+          "next": "ending-true",
+          "show_if": {
+            "all_clues": [
+              "true_edict",
+              "transfer_note"
+            ]
+          },
+          "requires": {
+            "all_of": [
+              {
+                "all_clues": [
+                  "true_edict",
+                  "transfer_note",
+                  "seal_variance"
+                ]
+              },
+              {
+                "any_of": [
+                  {
+                    "all_flags": [
+                      "witness_safe"
+                    ]
+                  },
+                  {
+                    "all_flags": [
+                      "saw-consort",
+                      "night_route"
+                    ]
+                  }
+                ]
+              },
+              {
+                "danger_at_most": 2
+              },
+              {
+                "history_in_order": [
+                  "visit-archives",
+                  "compare-seals",
+                  "ask-seal-maid"
+                ]
+              }
+            ]
+          },
+          "locked_label": "你已经靠近真诏，却还差最后一步能压服满殿质疑的布局。"
+        },
+        {
+          "id": "submit-evidence",
+          "label": "先交证据，请太傅暂封内廷",
+          "next": "ending-good",
+          "requires": {
+            "any_of": [
+              {
+                "all_clues": [
+                  "seal_variance",
+                  "transfer_note"
+                ]
+              },
+              {
+                "all_clues": [
+                  "burned_copy",
+                  "true_edict"
+                ]
+              }
+            ]
+          },
+          "locked_label": "你手头的材料还不足以让太傅当场接手封宫。"
+        },
+        {
+          "id": "protect-yourself",
+          "label": "把责任推给最弱势的人求自保",
+          "next": "ending-scapat"
+        },
+        {
+          "id": "burn-everything",
+          "label": "索性焚掉残证，让谁都查不清",
+          "next": "ending-ash"
+        }
+      ]
+    },
+    "ending-scapat": {
+      "title": "结局：替罪之名",
+      "text": "你没能扳回局势，只让更好牺牲的人背走了整场失诏案。真正设局者在晨钟里得到奖赏。",
+      "ending": true,
+      "choices": []
+    },
+    "ending-counterfeit": {
+      "title": "结局：伪印之祸",
+      "text": "你带着备用封泥离开，反而坐实了自己最像造诏之人。之后再没有人肯听你解释。",
+      "ending": true,
+      "choices": []
+    },
+    "ending-late": {
+      "title": "结局：迟到的天明",
+      "text": "你选择等待，而宫里最不缺的就是替夜色善后的手。天一亮，所有可用的痕迹都被抹平了。",
+      "ending": true,
+      "choices": []
+    },
+    "ending-ash": {
+      "title": "结局：满殿灰烬",
+      "text": "你烧掉了能害人的证据，也烧掉了能救人的真相。正殿干净得近乎完美，却再没人知道密诏本该写给谁。",
+      "ending": true,
+      "choices": []
+    },
+    "ending-good": {
+      "title": "结局：封宫待审",
+      "text": "你没有立刻翻盘，但你保住了诏书线索与足够多的旁证。内廷被暂时封控，局势终于从必败变成可查。",
+      "ending": true,
+      "choices": []
+    },
+    "ending-true": {
+      "title": "结局：绛阙昭雪",
+      "text": "你以真密诏、调换页签和转移文书三线合拢，又保住了关键证人与时序。满殿对质之下，设局者终于只能跪在自己伪造过的封泥前。",
+      "ending": true,
+      "choices": []
+    }
+  }
+}

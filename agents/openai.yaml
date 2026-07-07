@@ -1,0 +1,7 @@
+interface:
+  display_name: "Story Game Skill"
+  short_description: "支持多题材选择、自定义剧情包、一句话生成骨架、多存档与推理分支的文本剧情 skill"
+  default_prompt: "Use $story-game-skill to list built-in story themes, inspect one theme's intro and recommended difficulty, scaffold a new story pack from a one-sentence theme prompt, start a new branching text story from a built-in story id or custom story pack, and continue saved runs with difficulty-based choices."
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,46 @@
+{
+  "stories": [
+    {
+      "id": "midnight-inheritance",
+      "title": "午夜遗产：灰烬证词",
+      "path": "assets/demo-story/story.json",
+      "theme": "哥特悬疑 / 家族继承",
+      "summary": "28 节点的高策略推理主 demo，强调线索、控险与正确决策顺序。",
+      "tags": [
+        "mystery",
+        "inheritance",
+        "true-ending"
+      ],
+      "recommended_difficulty": "normal",
+      "featured": true
+    },
+    {
+      "id": "orbital-quarantine",
+      "title": "轨道隔离令",
+      "path": "assets/orbital-quarantine/story.json",
+      "theme": "科幻隔离 / 空间站阴谋",
+      "summary": "围绕样本调包与站内隔离展开的科幻推理题材。",
+      "tags": [
+        "sci-fi",
+        "station",
+        "conspiracy"
+      ],
+      "recommended_difficulty": "normal",
+      "featured": false
+    },
+    {
+      "id": "vermilion-edict",
+      "title": "绛阙密诏",
+      "path": "assets/vermilion-edict/story.json",
+      "theme": "宫廷权谋 / 密诏失踪",
+      "summary": "以失踪密诏、伪印与人证保护为核心的宫廷权谋故事。",
+      "tags": [
+        "palace",
+        "intrigue",
+        "politics"
+      ],
+      "recommended_difficulty": "hard",
+      "featured": false
+    }
+  ]
+}

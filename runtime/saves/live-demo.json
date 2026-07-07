@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "slot": "live-demo",
+  "difficulty": "normal",
+  "current_node": "ending-trap",
+  "choice_history": [
+    {
+      "from_node": "foyer",
+      "choice_id": "inspect-letter",
+      "chosen_at": "2026-07-07T02:18:03.494552+00:00"
+    },
+    {
+      "from_node": "letter",
+      "choice_id": "to-cellar",
+      "chosen_at": "2026-07-07T02:18:25.906588+00:00"
+    },
+    {
+      "from_node": "cellar",
+      "choice_id": "open-chest",
+      "chosen_at": "2026-07-07T02:18:48.166396+00:00"
+    }
+  ],
+  "created_at": "2026-07-07T02:14:40.339381+00:00",
+  "updated_at": "2026-07-07T02:18:48.166667+00:00",
+  "story_id": "midnight-inheritance",
+  "story_version": "1.0.0",
+  "story_title": "午夜遗产",
+  "story_asset_path": "assets/demo-story/story.json"
+}

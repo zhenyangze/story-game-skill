@@ -1,0 +1,470 @@
+{
+  "story_id": "orbital-quarantine",
+  "version": "1.0.0",
+  "title": "轨道隔离令",
+  "start_node": "airlock",
+  "nodes": {
+    "airlock": {
+      "title": "外环气闸",
+      "text": "空间站进入隔离状态。官方说是例行生物检修，但你收到匿名讯息：真正的病源样本已经被人调包。",
+      "choices": [
+        {
+          "id": "scan-manifests",
+          "label": "先核对进出港清单",
+          "next": "medlab",
+          "effects": [
+            {
+              "type": "grant_clue",
+              "value": "forged_manifest"
+            }
+          ]
+        },
+        {
+          "id": "take-service-duct",
+          "label": "钻进维护风道避开摄像头",
+          "next": "service_duct",
+          "effects": [
+            {
+              "type": "adjust_danger",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "contact-control",
+          "label": "接入中控频道试探口风",
+          "next": "comms"
+        }
+      ]
+    },
+    "medlab": {
+      "title": "医学舱",
+      "text": "医学舱里的冷冻仓少了一枚封条，值班医官伊芙却声称“一切都在流程内”。",
+      "choices": [
+        {
+          "id": "inspect-cryopod",
+          "label": "检查异常冷冻仓",
+          "next": "cryopod",
+          "effects": [
+            {
+              "type": "grant_clue",
+              "value": "patient_zero"
+            }
+          ]
+        },
+        {
+          "id": "trust-medic",
+          "label": "暂时信任伊芙，让她带路",
+          "next": "observation",
+          "effects": [
+            {
+              "type": "grant_flag",
+              "value": "allied_medic"
+            }
+          ]
+        },
+        {
+          "id": "accuse-medic",
+          "label": "当面指控她隐瞒真相",
+          "next": "ending-lockdown"
+        }
+      ]
+    },
+    "comms": {
+      "title": "通讯阵列",
+      "text": "频道里不断重复一段被切碎的黑匣子信号，像有人故意把求救录音拆成了几段。",
+      "choices": [
+        {
+          "id": "trace-black-signal",
+          "label": "追踪被切碎的信号源",
+          "next": "observation",
+          "effects": [
+            {
+              "type": "grant_clue",
+              "value": "relay_pattern"
+            }
+          ]
+        },
+        {
+          "id": "broadcast-reassurance",
+          "label": "向乘员广播安抚信息",
+          "next": "docking_ring",
+          "effects": [
+            {
+              "type": "grant_flag",
+              "value": "crew_calm"
+            },
+            {
+              "type": "adjust_danger",
+              "amount": -1
+            }
+          ]
+        },
+        {
+          "id": "spoof-clearance",
+          "label": "伪造二级通行许可",
+          "next": "service_duct",
+          "effects": [
+            {
+              "type": "grant_flag",
+              "value": "forged_badge"
+            },
+            {
+              "type": "adjust_danger",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    "service_duct": {
+      "title": "维护风道",
+      "text": "风道狭窄得只能匍匐前进，下面每隔十秒就有巡逻靴底敲过金属地板。",
+      "conditional_text": [
+        {
+          "if": {
+            "danger_at_least": 2
+          },
+          "text": "你能感觉到巡逻节奏正在针对你的移动被重新编排。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "crawl-reactor",
+          "label": "爬向反应堆层",
+          "next": "reactor"
+        },
+        {
+          "id": "eavesdrop-patrol",
+          "label": "停下偷听巡逻口令",
+          "next": "docking_ring",
+          "effects": [
+            {
+              "type": "grant_flag",
+              "value": "patrol_route"
+            },
+            {
+              "type": "adjust_danger",
+              "amount": -1
+            }
+          ]
+        },
+        {
+          "id": "force-panel",
+          "label": "强拆检修面板跳下去",
+          "next": "ending-vent"
+        }
+      ]
+    },
+    "cryopod": {
+      "title": "异常冷冻仓",
+      "text": "舱门里没有病人，只有一支被调包过的样本匣和残缺的生物识别钥匙。",
+      "choices": [
+        {
+          "id": "copy-bio-key",
+          "label": "复制残缺的生物识别钥匙",
+          "next": "quarantine_core",
+          "effects": [
+            {
+              "type": "grant_clue",
+              "value": "bio_key"
+            }
+          ]
+        },
+        {
+          "id": "wake-sleeper",
+          "label": "强行唤醒隔壁沉睡者问话",
+          "next": "ending-contagion"
+        },
+        {
+          "id": "return-medlab",
+          "label": "退回医学舱重新部署",
+          "next": "medlab"
+        }
+      ]
+    },
+    "observation": {
+      "title": "观测穹顶",
+      "text": "透过穹顶可以看到外环运输臂。有人在镜阵背面藏了临时转发器。",
+      "choices": [
+        {
+          "id": "inspect-lens",
+          "label": "检查镜阵校准痕迹",
+          "next": "reactor",
+          "effects": [
+            {
+              "type": "grant_clue",
+              "value": "lens_alignment"
+            }
+          ]
+        },
+        {
+          "id": "meet-medic",
+          "label": "让伊芙带你去看她藏起的撤离码",
+          "next": "docking_ring",
+          "show_if": {
+            "all_flags": [
+              "allied_medic"
+            ]
+          },
+          "effects": [
+            {
+              "type": "grant_clue",
+              "value": "evacuation_code"
+            }
+          ]
+        },
+        {
+          "id": "override-shutters",
+          "label": "强制关闭穹顶防护窗追踪转发器",
+          "next": "quarantine_core",
+          "requires": {
+            "all_clues": [
+              "relay_pattern"
+            ]
+          },
+          "locked_label": "没有信号拆分规律，你无法判断哪一块窗扇会暴露转发器。",
+          "effects": [
+            {
+              "type": "adjust_danger",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    "reactor": {
+      "title": "反应堆层",
+      "text": "冷却液泵正被人偷偷改写功率曲线。若反应堆失衡，整座空间站都会被迫进入净化协议。",
+      "choices": [
+        {
+          "id": "stabilize-coolant",
+          "label": "稳定冷却液循环",
+          "next": "quarantine_core",
+          "effects": [
+            {
+              "type": "grant_flag",
+              "value": "reactor_safe"
+            },
+            {
+              "type": "adjust_danger",
+              "amount": -1
+            }
+          ]
+        },
+        {
+          "id": "cut-lighting",
+          "label": "切断应急照明制造盲区",
+          "next": "docking_ring",
+          "effects": [
+            {
+              "type": "grant_flag",
+              "value": "hidden_approach"
+            },
+            {
+              "type": "adjust_danger",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "back-duct",
+          "label": "原路退回风道",
+          "next": "service_duct"
+        }
+      ]
+    },
+    "docking_ring": {
+      "title": "对接口环廊",
+      "text": "民用穿梭艇还没完全脱离，安保主任正准备锁死环廊，把所有锅都甩给“恐慌中的乘员”。",
+      "choices": [
+        {
+          "id": "seal-civilian-tram",
+          "label": "先封住民用穿梭艇，保护乘员",
+          "next": "quarantine_core",
+          "effects": [
+            {
+              "type": "grant_flag",
+              "value": "civilians_safe"
+            }
+          ]
+        },
+        {
+          "id": "confront-chief",
+          "label": "正面套出安保主任的话",
+          "next": "quarantine_core",
+          "requires": {
+            "any_of": [
+              {
+                "all_flags": [
+                  "patrol_route"
+                ]
+              },
+              {
+                "all_flags": [
+                  "forged_badge"
+                ]
+              }
+            ]
+          },
+          "locked_label": "你还没有足够的权限或巡逻情报接近安保主任。",
+          "effects": [
+            {
+              "type": "grant_flag",
+              "value": "heard_confession"
+            },
+            {
+              "type": "adjust_danger",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "board-shuttle",
+          "label": "直接登上穿梭艇撤离",
+          "next": "ending-escape"
+        }
+      ]
+    },
+    "quarantine_core": {
+      "title": "隔离核心",
+      "text": "隔离核心掌控着样本库、净化协议和整座空间站的黑匣子存档。你终于到了能翻盘的地方。",
+      "conditional_text": [
+        {
+          "if": {
+            "danger_at_least": 2
+          },
+          "text": "核心门外的脚步没有散去，说明幕后人已判断出你会在这里收束证据。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "prove-sabotage",
+          "label": "拼出完整证据链，当场证明是内部调包",
+          "next": "ending-true",
+          "show_if": {
+            "all_clues": [
+              "patient_zero",
+              "bio_key"
+            ]
+          },
+          "requires": {
+            "all_of": [
+              {
+                "all_clues": [
+                  "patient_zero",
+                  "bio_key",
+                  "evacuation_code"
+                ]
+              },
+              {
+                "any_of": [
+                  {
+                    "all_flags": [
+                      "civilians_safe"
+                    ]
+                  },
+                  {
+                    "all_flags": [
+                      "crew_calm"
+                    ]
+                  }
+                ]
+              },
+              {
+                "danger_at_most": 2
+              },
+              {
+                "history_in_order": [
+                  "scan-manifests",
+                  "inspect-cryopod",
+                  "copy-bio-key"
+                ]
+              }
+            ]
+          },
+          "locked_label": "你已经看见真相轮廓，但还缺少能压住所有质疑的最后链条。"
+        },
+        {
+          "id": "secure-evidence",
+          "label": "先封存样本与黑匣子，留待后审",
+          "next": "ending-good",
+          "requires": {
+            "any_of": [
+              {
+                "all_clues": [
+                  "patient_zero",
+                  "bio_key"
+                ]
+              },
+              {
+                "all_flags": [
+                  "reactor_safe",
+                  "heard_confession"
+                ]
+              }
+            ]
+          },
+          "locked_label": "你还没有足够的实物或口供去封存整个核心。"
+        },
+        {
+          "id": "trigger-purge",
+          "label": "直接启动净化协议，宁可牺牲证据",
+          "next": "ending-purge"
+        },
+        {
+          "id": "flee-dark-side",
+          "label": "趁断电从暗侧舱门撤离",
+          "next": "ending-escape",
+          "show_if": {
+            "all_flags": [
+              "hidden_approach"
+            ]
+          }
+        }
+      ]
+    },
+    "ending-lockdown": {
+      "title": "结局：锁死的隔离门",
+      "text": "你太早撕破脸。医学舱立刻落锁，真正的样本调包者趁混乱重写了所有日志。",
+      "ending": true,
+      "choices": []
+    },
+    "ending-vent": {
+      "title": "结局：风道尽头",
+      "text": "你从面板后坠入废热井。没有人会知道你在最后几秒听见的那句“样本已经离站”。",
+      "ending": true,
+      "choices": []
+    },
+    "ending-contagion": {
+      "title": "结局：错误唤醒",
+      "text": "你唤醒的不是证人，而是被作为诱饵留下的高危宿主。隔离从此变成了埋葬。",
+      "ending": true,
+      "choices": []
+    },
+    "ending-escape": {
+      "title": "结局：幸存者的沉默",
+      "text": "你活着离开了空间站，但调包案仍被归档成一次普通事故。你带走了怀疑，却带不走证明。",
+      "ending": true,
+      "choices": []
+    },
+    "ending-good": {
+      "title": "结局：封存核心",
+      "text": "你没能当场击穿整场阴谋，但你保住了样本、日志与足够多的环节证据。后续审计终于有了起点。",
+      "ending": true,
+      "choices": []
+    },
+    "ending-purge": {
+      "title": "结局：净化之光",
+      "text": "净化协议烧掉了感染风险，也烧掉了大部分真相。空间站得救了，但幕后人几乎全身而退。",
+      "ending": true,
+      "choices": []
+    },
+    "ending-true": {
+      "title": "结局：轨道证词",
+      "text": "你同时保住了乘员、生物钥匙与撤离码，并在隔离核心复原了调包链条。黑匣子向全站广播时，真正的内鬼再也无处藏身。",
+      "ending": true,
+      "choices": []
+    }
+  }
+}
